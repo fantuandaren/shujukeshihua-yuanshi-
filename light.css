@@ -134,6 +134,12 @@ body{background:radial-gradient(circle at 8% 7%,rgba(185,223,54,.14),transparent
 .insight-lead{background:linear-gradient(90deg,#d8ff45,#efffa5);border:2px solid #29252d;box-shadow:5px 5px 0 #8d6bd5}.conclusion-panel{border:2px solid #29252d;box-shadow:8px 9px 0 rgba(216,255,69,.7)}
 @media(max-width:1180px){.hero{grid-template-columns:1fr}.hero-orbit{display:none}.hero h1{font-size:clamp(42px,6.1vw,66px)}}
 @media(max-width:760px){.hero-copy{padding:28px 22px;box-shadow:7px 8px 0 rgba(141,107,213,.23)}.hero-copy:before{display:none}.hero h1{font-size:clamp(38px,11vw,56px)}.hero h1 .title-main,.hero h1 .title-accent{white-space:normal}.question-card{align-items:flex-start}.research-guide .panel-head h2{font-size:22px}.chapter-head b{font-size:17px}}
+
+/* Review pass: improve readability and keep chart decoration behind the data. */
+.matrix-panel .axis text{font-size:12px;font-weight:700}
+.box-axis text{font-size:10px}
+.evidence-grid .panel,.mosaic-three .panel,.mosaic-time .panel{box-shadow:0 8px 22px rgba(82,67,45,.08)}
+.deep-findings-head h2{font-size:28px}.finding-card b,.finding-card h3{font-weight:900}.finding-card em{color:#b92d65}
 .data-zone .metrics .card-meme{width:88px;height:88px;right:12px;bottom:12px;border-radius:20px!important}
 .source-gap-panel .panel-hint{font-size:15px;line-height:1.5;color:var(--text);font-weight:700}
 .hero-copy .question-card{margin-top:30px}

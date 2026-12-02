@@ -143,8 +143,9 @@ body{background:radial-gradient(circle at 8% 7%,rgba(185,223,54,.14),transparent
 
 /* High-contrast typography: replace pale gray labels and enlarge chart copy. */
 :root{--muted:#29252d}
-.chart svg text{fill:#29252d!important;font-size:16px!important;font-weight:700!important}
-.chart svg .axis text,.chart svg .box-axis text,.matrix-panel .axis text{font-size:16px!important}
+.chart svg text{fill:#29252d!important;font-size:14px!important;font-weight:700!important}
+.chart svg .axis text,.chart svg .box-axis text{font-size:12px!important}
+.matrix-panel .axis text{font-size:14px!important}
 .panel-hint,.chart-note,.mini-legend,.metrics span,.metrics small,.filter-group>span,.filters label{color:#29252d!important}
 .panel-hint,.chart-note,.mini-legend{font-size:14px!important;font-weight:700}
 .metrics span,.metrics small{font-size:13px!important}

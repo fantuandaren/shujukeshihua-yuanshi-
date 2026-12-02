@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=18" />
   <link rel="stylesheet" href="morph.css?v=21" />
-  <link rel="stylesheet" href="light.css?v=64" />
+  <link rel="stylesheet" href="light.css?v=70" />
 </head>
 <body>
   <div class="noise"></div>
@@ -47,9 +47,20 @@
       <div class="section-title playful-title"><h2>从原始形态到二创形态</h2></div>
       <div id="morphTabs" class="morph-tabs"></div>
       <div id="morphTrack" class="morph-track"></div>
+      <p class="morph-transition">形象发生了变化，但这些新玩法是否还在带来播放和互动，要继续看近五个月的数据。</p>
     </section>
 
     <div class="data-zone" id="dataZone">
+    <section class="method-panel" aria-labelledby="methodTitle">
+      <div class="method-head"><div><p>DATA METHOD</p><h2 id="methodTitle">先说明：这些数据是怎么来的</h2></div><strong>215条去重视频 · 2026年5—9月</strong></div>
+      <div class="method-grid">
+        <article><b>传播生命力</b><span>看播放规模与官方／二创头部差距</span></article>
+        <article><b>参与生命力</b><span>核心互动率＝（投币＋收藏）／播放</span></article>
+        <article><b>持续生命力</b><span>看五个月中是否持续出现有效样本与传播高点</span></article>
+        <article><b>两套分析记录</b><span>90条来源比较＋170条类型分析存在重合，不能相加理解为260条视频</span></article>
+      </div>
+      <p class="method-note">来源比较：各IP每月官方头部与二创头部样本；类型分析：每类玩法每月最多3条。空白表示未检索到样本，不补0；评论关闭不计为0，核心互动率不使用评论数。</p>
+    </section>
     <section class="filters sticky-panel">
       <div class="filter-group"><span>选择IP</span><div id="ipChips" class="chips"></div></div>
       <div class="filter-group"><span>内容来源</span><div id="sourceChips" class="chips small"></div></div>
@@ -57,7 +68,8 @@
       <label>时间范围<select id="monthSelect"><option value="全部">2026年5—9月</option></select></label>
       <button id="resetBtn">重置</button>
     </section>
-    <div class="chapter-head" id="chapter1"><span>01</span><div><b>官方与二创的头部传播表现</b></div></div>
+    <div id="linkState" class="link-state"><span>当前筛选</span><strong>全部分析记录</strong></div>
+    <div class="chapter-head" id="chapter1"><span>01</span><div><b>二创现在还能获得多少传播？</b></div></div>
     <section class="chapter-one">
       <section class="metrics">
         <article><span>来源对比样本</span><strong id="mCount">0</strong><small>条头部内容记录</small></article>
@@ -76,41 +88,41 @@
         <div id="sourceBoxplot" class="chart"></div>
       </article>
       <article class="panel share-panel">
-        <div class="panel-head"><div><p>有效采集情况 · 100%堆叠条形图</p><h2>各类二创的有效样本构成</h2></div><span class="panel-hint">仅反映本次采集样本；缺失保持为空，不补0</span></div>
+        <div class="panel-head"><div><p>数据覆盖 · 样本矩阵</p><h2>不同月份实际采集到了多少样本</h2></div><span class="panel-hint">数字为有效样本量；空白表示没有检索到，不补0</span></div>
         <div id="typeShare" class="chart"></div>
       </article>
     </section>
 
-    <div class="chapter-head" id="chapter2"><span>02</span><div><b>不同二创玩法的传播与互动</b></div></div>
+    <div class="chapter-head" id="chapter2"><span>02</span><div><b>哪些玩法更能留下互动？</b></div></div>
     <section class="mosaic-three">
       <article class="panel matrix-panel">
-        <div class="panel-head"><div><p>玩法适配 · 热力图</p><h2>不同IP中各类二创的核心互动率</h2></div><span class="panel-hint">核心互动率＝（投币＋收藏）／播放</span></div>
+        <div class="panel-head"><div><p>玩法适配 · 热力图</p><h2>不同IP中各类二创的典型核心互动率</h2></div><span class="panel-hint">先计算每条视频互动率，再取中位数；悬浮查看样本量</span></div>
         <div id="typeMatrix" class="chart medium"></div>
       </article>
       <article class="panel lollipop-panel">
-        <div class="panel-head"><div><p>余热排名 · 棒棒糖图</p><h2>哪类二创在近期仍有较强播放表现</h2></div><button id="clearType" class="clear-type" type="button">返回全部类型</button></div>
+        <div class="panel-head"><div><p>IP内比较 · 棒棒糖图</p><h2>同一个IP里，哪类二创播放更突出</h2></div><button id="clearType" class="clear-type" type="button">返回全部类型</button></div>
         <div id="typeLollipop" class="chart tall"></div>
       </article>
       <article class="panel scatter-panel">
         <div class="panel-head"><div><p>持续参与 · 气泡图</p><h2>近期高播放是否还能带来高互动</h2></div><div class="mini-legend"><i></i>点大小代表收藏量</div></div>
         <div id="scatter" class="chart tall"></div>
-        <p class="chart-note">右上角是“高曝光、高参与”；左上角是“小体量、高黏性”。</p>
+        <p class="chart-note">按IP分面；虚线为各IP自身中位线，四个象限分别表示高曝光高参与、小体量高黏性等传播状态。</p>
       </article>
     </section>
 
-    <div class="chapter-head" id="chapter3"><span>03</span><div><b>近五个月的传播变化趋势</b></div></div>
+    <div class="chapter-head" id="chapter3"><span>03</span><div><b>这种表现能持续多久？</b></div></div>
     <section class="mosaic-time">
       <article class="panel composition-panel">
         <div class="panel-head"><div><p>余热走势 · 多折线图</p><h2>各类二创在最近五个月如何起伏</h2></div><span class="panel-hint">按实际样本数计算，缺失不补0</span></div>
         <div id="typeComposition" class="chart tall"></div>
       </article>
       <article class="panel timeline-panel">
-        <div class="panel-head"><div><p>生命力变化 · 双线图</p><h2>二创相对官方的优势能否持续</h2></div><div class="metric-switch"><button class="active" data-metric="views">平均播放量</button><button data-metric="rate">深度互动率</button></div></div>
+        <div class="panel-head"><div><p>相对优势 · 比值趋势图</p><h2>每个月二创头部表现是官方的多少倍</h2></div><div class="metric-switch"><button class="active" data-metric="views">平均播放比值</button><button data-metric="rate">互动率比值</button></div></div>
         <div id="sourceTrend" class="chart"></div>
       </article>
     </section>
 
-    <div class="chapter-head" id="chapter4"><span>04</span><div><b>热潮之后的二创生命力结论</b></div></div>
+    <div class="chapter-head" id="chapter4"><span>04</span><div><b>三个IP分别靠什么延续生命力？</b></div></div>
     <section class="deep-findings" aria-labelledby="deepFindingsTitle">
       <div class="deep-findings-head">
         <div><p>全量样本结论</p><h2 id="deepFindingsTitle">215条视频里，真正留下来的不只是播放量</h2></div>
@@ -120,11 +132,11 @@
         <article class="finding-card finding-main">
           <span>总判断</span>
           <h3>三个IP走出了三条不同的“续热”路线</h3>
-          <p>奶龙靠AI内容持续扩大曝光，吉伊卡哇靠混剪形成大规模传播，Loopy则依靠阶段性热点维持长尾关注。</p>
+          <p>在本次头部样本中，奶龙的高播放更多集中于AI内容，吉伊卡哇集中于混剪，Loopy则出现阶段性传播回升。</p>
         </article>
         <article class="finding-card finding-nailong">
           <span>奶龙</span><b>二创头部播放是官方的 13.2 倍</b>
-          <p><em>AI生成</em>负责稳定曝光，<em>表情包/梗图</em>负责带动投币和收藏。</p>
+          <p>在本次样本中，<em>AI生成</em>的播放表现更突出，<em>表情包/梗图</em>的投币收藏意愿更高。</p>
         </article>
         <article class="finding-card finding-loopy">
           <span>Loopy</span><b>热点过去后，仍会出现阶段性回升</b>
@@ -132,7 +144,7 @@
         </article>
         <article class="finding-card finding-chiikawa">
           <span>吉伊卡哇</span><b>二创头部播放是官方的 110 倍</b>
-          <p><em>混剪/鬼畜</em>负责破圈，<em>配音改编</em>聚集互动意愿更强的受众。</p>
+          <p>在本次样本中，<em>混剪/鬼畜</em>形成较高播放，<em>配音改编</em>呈现更高的典型核心互动率。</p>
         </article>
         <article class="finding-card finding-rule">
           <span>跨IP规律</span><b>高播放和高互动是两种能力</b>
@@ -145,7 +157,7 @@
       </div>
     </section>
     <aside class="panel insight-panel conclusion-panel">
-      <div class="panel-head"><div><p>近期生命力判断</p><h2>当前筛选说明了什么</h2></div><span class="live-dot">LIVE</span></div>
+      <div class="panel-head"><div><p>动态筛选洞察 · 随筛选重算</p><h2>当前筛选说明了什么</h2></div><span class="live-dot">LIVE</span></div>
       <div id="insightLead" class="insight-lead"></div>
       <div id="insightList" class="insight-list"></div>
       <p id="hypothesisText" hidden></p>
@@ -157,6 +169,6 @@
   <div id="tooltip" class="tooltip"></div>
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="real-data.js?v=60"></script>
-  <script src="app.js?v=63"></script>
+  <script src="app.js?v=70"></script>
 </body>
 </html>

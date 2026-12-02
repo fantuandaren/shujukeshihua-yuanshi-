@@ -144,7 +144,7 @@ const shortType=v=>({'配音改编':'配音','混剪/鬼畜':'混剪','表情包
 // into a decorative 100% stack. Empty cells remain empty rather than becoming 0.
 renderTypeShare=function(){
   const months=state.month==='全部'?MONTHS:[state.month], ips=IPS.filter(ip=>state.ip==='全部'||ip.name===state.ip), types=TYPES.filter(t=>t!=='官方或原始内容'&&(state.type==='全部'||state.type===t));
-  const rows=DATA.filter(d=>d.purpose==='二创类型分析'&&d.source==='用户二创'&&(state.ip==='全部'||d.ip===state.ip)&&(state.month==='全部'||d.month===state.month));
+  const rows=DATA.filter(d=>d.purpose==='类型分析'&&d.source==='用户二创'&&(state.ip==='全部'||d.ip===state.ip)&&(state.month==='全部'||d.month===state.month));
   const matrix=ips.flatMap(ip=>types.map(type=>({ip:ip.name,type,values:months.map(month=>rows.filter(d=>d.ip===ip.name&&d.type===type&&d.month===month).length)})));
   const height=Math.max(300,88+matrix.length*28), {svg,w,h}=makeSvg('#typeShare',height), m={t:46,r:20,b:42,l:150};
   if(!matrix.length){svg.append('text').attr('x',w/2).attr('y',h/2).attr('text-anchor','middle').attr('font-weight',800).text('当前筛选下没有类型分析样本');return}

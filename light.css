@@ -150,6 +150,12 @@ body{background:radial-gradient(circle at 8% 7%,rgba(185,223,54,.14),transparent
 .panel-hint,.chart-note,.mini-legend{font-size:14px!important;font-weight:700}
 .metrics span,.metrics small{font-size:13px!important}
 .source-gap-panel .chart,.matrix-panel .chart,.share-panel .chart{min-height:350px}
+
+/* Keep explanatory copy high-contrast while preserving intentional accent colors. */
+.hero-lead,.morph-card p,.finding-card p,.insight-item span,.panel-hint,.chart-note,
+.metrics span,.metrics small,.filter-group>span,.filters label,footer,footer span{
+  color:#29252d!important;
+}
 .data-zone .metrics .card-meme{width:88px;height:88px;right:12px;bottom:12px;border-radius:20px!important}
 .source-gap-panel .panel-hint{font-size:15px;line-height:1.5;color:var(--text);font-weight:700}
 .hero-copy .question-card{margin-top:30px}
